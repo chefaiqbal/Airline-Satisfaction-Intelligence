@@ -3,9 +3,15 @@ Visualization utilities for PCA, SVD, and clustering results.
 """
 
 import numpy as np
+import matplotlib
+matplotlib.use('Agg')  # Use non-interactive backend for saving plots
 import matplotlib.pyplot as plt
 import seaborn as sns
+import os
 
+
+# Create output directory for plots
+os.makedirs('plots', exist_ok=True)
 
 # Set style for better-looking plots
 sns.set_style("whitegrid")
@@ -45,10 +51,12 @@ def plot_variance_explained(variance_ratio, cumulative_variance, title="Variance
     
     plt.tight_layout()
     
-    if save_path:
-        plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    if save_path is None:
+        save_path = f'plots/{title.lower().replace(" ", "_")}.png'
     
-    plt.show()
+    plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    print(f"  → Plot saved: {save_path}")
+    plt.close()
 
 
 def compare_pca_svd_variance(pca_variance, svd_variance, save_path=None):
@@ -93,10 +101,12 @@ def compare_pca_svd_variance(pca_variance, svd_variance, save_path=None):
     
     plt.tight_layout()
     
-    if save_path:
-        plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    if save_path is None:
+        save_path = 'plots/pca_vs_svd_comparison.png'
     
-    plt.show()
+    plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    print(f"  → Plot saved: {save_path}")
+    plt.close()
 
 
 def plot_2d_clusters(X_2d, labels, title="2D Cluster Visualization", save_path=None):
@@ -121,10 +131,12 @@ def plot_2d_clusters(X_2d, labels, title="2D Cluster Visualization", save_path=N
     plt.colorbar(scatter, label='Cluster')
     plt.grid(True, alpha=0.3)
     
-    if save_path:
-        plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    if save_path is None:
+        save_path = f'plots/{title.lower().replace(" ", "_").replace("-", "_")}.png'
     
-    plt.show()
+    plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    print(f"  → Plot saved: {save_path}")
+    plt.close()
 
 
 def plot_3d_clusters(X_3d, labels, title="3D Cluster Visualization", save_path=None):
@@ -151,10 +163,12 @@ def plot_3d_clusters(X_3d, labels, title="3D Cluster Visualization", save_path=N
     
     plt.colorbar(scatter, label='Cluster', shrink=0.8)
     
-    if save_path:
-        plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    if save_path is None:
+        save_path = f'plots/{title.lower().replace(" ", "_").replace("-", "_")}.png'
     
-    plt.show()
+    plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    print(f"  → Plot saved: {save_path}")
+    plt.close()
 
 
 def plot_elbow_curve(k_range, inertias, save_path=None):
@@ -174,10 +188,12 @@ def plot_elbow_curve(k_range, inertias, save_path=None):
     plt.title('Elbow Method for Optimal k')
     plt.grid(True, alpha=0.3)
     
-    if save_path:
-        plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    if save_path is None:
+        save_path = 'plots/elbow_curve.png'
     
-    plt.show()
+    plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    print(f"  → Plot saved: {save_path}")
+    plt.close()
 
 
 def plot_silhouette_scores(k_range, silhouette_scores, save_path=None):
@@ -197,10 +213,12 @@ def plot_silhouette_scores(k_range, silhouette_scores, save_path=None):
     plt.title('Silhouette Score vs Number of Clusters')
     plt.grid(True, alpha=0.3)
     
-    if save_path:
-        plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    if save_path is None:
+        save_path = 'plots/silhouette_scores.png'
     
-    plt.show()
+    plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    print(f"  → Plot saved: {save_path}")
+    plt.close()
 
 
 def plot_clustering_comparison(X_2d, labels_dict, title="Clustering Comparison", save_path=None):
@@ -231,10 +249,12 @@ def plot_clustering_comparison(X_2d, labels_dict, title="Clustering Comparison",
     fig.suptitle(title, fontsize=16)
     plt.tight_layout()
     
-    if save_path:
-        plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    if save_path is None:
+        save_path = f'plots/{title.lower().replace(" ", "_")}.png'
     
-    plt.show()
+    plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    print(f"  → Plot saved: {save_path}")
+    plt.close()
 
 
 def plot_feature_importance(components, feature_names, n_components=3, save_path=None):
@@ -267,7 +287,9 @@ def plot_feature_importance(components, feature_names, n_components=3, save_path
     
     plt.tight_layout()
     
-    if save_path:
-        plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    if save_path is None:
+        save_path = 'plots/feature_importance.png'
     
-    plt.show()
+    plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    print(f"  → Plot saved: {save_path}")
+    plt.close()
