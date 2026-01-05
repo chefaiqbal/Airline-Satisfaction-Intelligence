@@ -106,12 +106,6 @@ outputs/
 *.h5
 *.model
 
-# Plots and visualizations (if generated)
-plots/
-figures/
-*.png
-*.jpg
-*.pdf
 
 # Logs
 *.log
